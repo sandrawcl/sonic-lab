@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SONIC LAB | Professional Audio Analysis Studio</title>
+<title>NEO VX - SONIC LAB | Professional Audio Analysis Studio</title>
 <style>
 :root {
-  color-scheme: dark;
-  --bg: #0d0f13;
-  --bg-elevated: #14171e;
-  --panel: #191d26;
-  --panel-inset: #101319;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
-  --text: #eef0f4;
-  --text-soft: #b8bec9;
-  --muted: #848c99;
-  --red: #e07a73;
-  --red-deep: #a54e4b;
-  --red-glow: rgba(224, 122, 115, 0.16);
-  --blue: #6ea8fe;
-  --blue-glow: rgba(110, 168, 254, 0.16);
-  --green: #5ec293;
-  --green-glow: rgba(94, 194, 147, 0.14);
-  --amber: #e8b861;
-  --amber-glow: rgba(232, 184, 97, 0.14);
+  color-scheme: light;
+  --bg: #f5f8fc;
+  --bg-elevated: #ffffff;
+  --panel: #ffffff;
+  --panel-inset: #eef3fa;
+  --border: rgba(15, 45, 92, 0.12);
+  --border-strong: rgba(15, 45, 92, 0.24);
+  --text: #0f2342;
+  --text-soft: #2c4770;
+  --muted: #5b7396;
+  --red: #1d5fd6;
+  --red-deep: #1344a3;
+  --red-glow: rgba(29, 95, 214, 0.12);
+  --blue: #2563eb;
+  --blue-glow: rgba(37, 99, 235, 0.12);
+  --green: #0b5ed7;
+  --green-glow: rgba(11, 94, 215, 0.12);
+  --amber: #9a3412;
+  --amber-glow: rgba(154, 52, 18, 0.12);
   --radius-lg: 14px;
   --radius-md: 10px;
   --radius-sm: 6px;
@@ -38,7 +38,7 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: radial-gradient(circle at 50% -10%, #1b202c 0%, var(--bg) 52%);
+  background: linear-gradient(180deg, #edf3fb 0%, #f7faff 260px, var(--bg) 100%);
   color: var(--text);
   font: 14.5px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -49,7 +49,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(13, 15, 19, 0.84);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
@@ -76,11 +76,11 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(145deg, #232834, #14171f);
+  background: linear-gradient(145deg, #e8f1fc, #d6e6fa);
   border: 1px solid var(--border-strong);
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(15, 45, 92, 0.12);
 }
 
 .brand h1 {
@@ -136,7 +136,7 @@ section {
   border-radius: var(--radius-lg);
   padding: 22px 24px;
   margin: 18px 0;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 6px 22px rgba(15, 45, 92, 0.06);
   scroll-margin-top: 76px;
 }
 
@@ -188,7 +188,7 @@ small, .muted {
 button, input, select { font: inherit; }
 
 button {
-  background: linear-gradient(180deg, #b85854 0%, #964340 100%);
+  background: linear-gradient(180deg, #2563eb 0%, #1749b8 100%);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-sm);
@@ -216,26 +216,26 @@ button:disabled {
 }
 
 button.secondary {
-  background: #222733;
+  background: #e9f0fa;
   color: var(--text-soft);
   border: 1px solid var(--border-strong);
 }
 
 button.secondary:hover:not(:disabled) {
-  background: #2a303f;
+  background: #dce7f7;
   color: var(--text);
 }
 
 button.active-toggle {
-  background: linear-gradient(180deg, #3b6cb7 0%, #2a5292 100%);
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
   border-color: rgba(110, 168, 254, 0.45);
   color: #fff;
 }
 
 button.active-b {
-  background: linear-gradient(180deg, #c95d57 0%, #9e3f3a 100%);
-  border-color: rgba(224, 122, 115, 0.6);
-  box-shadow: 0 0 14px rgba(224, 122, 115, 0.35);
+  background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.24);
 }
 
 input[type="number"] {
@@ -269,7 +269,7 @@ input[type="checkbox"] {
 /* Drop Zone */
 #drop {
   border: 1.5px dashed rgba(224, 122, 115, 0.42);
-  background: linear-gradient(180deg, rgba(224, 122, 115, 0.04) 0%, rgba(16, 19, 25, 0.6) 100%);
+  background: linear-gradient(180deg, rgba(224, 122, 115, 0.04) 0%, rgba(238, 244, 252, 0.92) 100%);
   text-align: center;
   padding: 26px 20px;
   transition: all 0.2s ease;
@@ -296,7 +296,7 @@ input[type="checkbox"] {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: linear-gradient(180deg, #b85854 0%, #964340 100%);
+  background: linear-gradient(180deg, #2563eb 0%, #1749b8 100%);
   color: #fff;
   padding: 9px 16px;
   border-radius: var(--radius-sm);
@@ -332,7 +332,7 @@ input[type="checkbox"] {
 
 .badge.privacy {
   color: var(--green);
-  border-color: rgba(94, 194, 147, 0.28);
+  border-color: rgba(37, 99, 235, 0.28);
   background: var(--green-glow);
 }
 
@@ -348,7 +348,7 @@ audio {
   height: 38px;
   margin-top: 14px;
   border-radius: 8px;
-  filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+  filter: none;
 }
 
 /* Metadata Chips */
@@ -421,7 +421,7 @@ canvas {
   position: absolute;
   top: 10px;
   right: 12px;
-  background: rgba(13, 15, 19, 0.86);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   padding: 5px 10px;
@@ -517,9 +517,9 @@ canvas {
   font-variant-numeric: tabular-nums;
 }
 
-.metric.status-bad b { color: #f59b94; }
-.metric.status-ok b { color: #9be0be; }
-.metric.status-warn b { color: #f3cf8b; }
+.metric.status-bad b { color: #b91c1c; }
+.metric.status-ok b { color: #0f2342; }
+.metric.status-warn b { color: #9a3412; }
 
 .meter-track {
   height: 4px;
@@ -601,7 +601,7 @@ canvas {
 .lufs-bar-fill {
   height: 100%;
   border-radius: 5px;
-  background: linear-gradient(90deg, #4b83c3, #5ec293 65%, #e8b861 85%, #e07a73 100%);
+  background: linear-gradient(90deg, #3b82f6, #1d4ed8 65%, #d97706 85%, #dc2626 100%);
 }
 
 /* Tables */
@@ -662,7 +662,7 @@ tr.clickable { cursor: pointer; }
 .scroll thead th {
   position: sticky;
   top: 0;
-  background: #161a22;
+  background: #e7effa;
   z-index: 2;
 }
 
@@ -691,8 +691,8 @@ select:focus {
   padding: 11px 14px;
   margin-bottom: 14px;
   border-radius: var(--radius-md);
-  background: rgba(94, 194, 147, 0.07);
-  border: 1px solid rgba(94, 194, 147, 0.3);
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.3);
   transition: all 0.18s ease;
 }
 
@@ -714,7 +714,7 @@ select:focus {
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--green);
-  background: rgba(94, 194, 147, 0.12);
+  background: rgba(37, 99, 235, 0.12);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -728,8 +728,8 @@ select:focus {
   margin-top: 16px;
   padding: 16px 18px;
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, rgba(224, 122, 115, 0.06) 0%, rgba(16, 19, 25, 0.85) 100%);
-  border: 1px solid rgba(224, 122, 115, 0.28);
+  background: linear-gradient(180deg, #eff5fd 0%, #e5eefb 100%);
+  border: 1px solid rgba(29, 95, 214, 0.28);
 }
 
 .export-panel-head {
@@ -751,13 +751,14 @@ select:focus {
 
 .export-meta {
   font-family: var(--mono);
-  font-size: 12px;
-  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #0f2342;
   margin-top: 10px;
-  padding: 7px 10px;
+  padding: 9px 12px;
   border-radius: var(--radius-sm);
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px solid var(--border);
+  background: #ffffff;
+  border: 1px solid rgba(29, 95, 214, 0.28);
   word-break: break-all;
 }
 
@@ -800,7 +801,7 @@ select:focus {
 
 .clip-bar-bg {
   height: 12px;
-  background: #090b0e;
+  background: #dbe6f5;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   overflow: hidden;
@@ -850,6 +851,93 @@ select:focus {
 }
 
 
+
+/* V2.8 Gain Advice, Overall Assessment & Print/PDF Modal */
+.gain-advice-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(110, 168, 254, 0.07);
+  border: 1px solid rgba(110, 168, 254, 0.25);
+  border-left: 3px solid var(--blue);
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.gain-advice-box strong {
+  color: var(--text);
+}
+
+.overall-box {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--panel-inset);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--green);
+}
+
+.overall-box.warn {
+  border-left-color: var(--amber);
+  background: rgba(232, 184, 97, 0.06);
+}
+
+.overall-box.bad {
+  border-left-color: var(--red);
+  background: rgba(224, 122, 115, 0.08);
+}
+
+.overall-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.overall-badge {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--green-glow);
+  color: var(--green);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+}
+
+.overall-box.warn .overall-badge {
+  background: var(--amber-glow);
+  color: var(--amber);
+  border-color: rgba(232, 184, 97, 0.35);
+}
+
+.overall-box.bad .overall-badge {
+  background: var(--red-glow);
+  color: var(--red);
+  border-color: rgba(224, 122, 115, 0.35);
+}
+
+.print-sheet-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #f4f8fd;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .gain-advice-box, .overall-box { padding: 12px; font-size: 12.5px; }
+  .print-sheet-pre { font-size: 11.5px; padding: 12px; }
+}
+
 /* Glossary Modal & Help Triggers */
 .topbar-right {
   display: flex;
@@ -859,7 +947,7 @@ select:focus {
 }
 
 .glossary-trigger {
-  background: linear-gradient(180deg, #283040 0%, #1d2330 100%);
+  background: linear-gradient(180deg, #eff5fd 0%, #dfeaf9 100%);
   color: var(--text);
   border: 1px solid rgba(224, 122, 115, 0.42);
   border-radius: 999px;
@@ -874,7 +962,7 @@ select:focus {
 
 .glossary-trigger:hover {
   border-color: var(--red);
-  background: linear-gradient(180deg, #323b4e 0%, #242b3a 100%);
+  background: linear-gradient(180deg, #e2eefc 0%, #cfe0f6 100%);
 }
 
 .help-link {
@@ -897,7 +985,7 @@ select:focus {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(6, 8, 11, 0.82);
+  background: rgba(15, 35, 66, 0.45);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex;
@@ -913,7 +1001,7 @@ select:focus {
 .modal-dialog {
   width: min(1040px, 100%);
   max-height: 88vh;
-  background: #141820;
+  background: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: 16px;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
@@ -939,7 +1027,7 @@ select:focus {
 }
 
 .modal-close {
-  background: #222733;
+  background: #e9f0fa;
   color: var(--text-soft);
   border: 1px solid var(--border-strong);
   border-radius: 8px;
@@ -954,7 +1042,7 @@ select:focus {
 
 .modal-toolbar {
   padding: 12px 22px;
-  background: #10131a;
+  background: #f3f7fd;
   border-bottom: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -964,7 +1052,7 @@ select:focus {
 .glossary-search {
   width: 100%;
   padding: 9px 13px;
-  background: #0b0d12;
+  background: #ffffff;
   color: var(--text);
   border: 1px solid var(--border-strong);
   border-radius: 8px;
@@ -999,7 +1087,7 @@ select:focus {
 }
 
 .cat-pill.active {
-  background: linear-gradient(180deg, #b85854 0%, #964340 100%);
+  background: linear-gradient(180deg, #2563eb 0%, #1749b8 100%);
   color: #fff;
   border-color: rgba(255, 255, 255, 0.18);
 }
@@ -1102,6 +1190,86 @@ select:focus {
   color: var(--text-soft);
 }
 
+
+/* Mobile Responsive & Touch Optimization (V2.7) */
+.mobile-tip {
+  display: none;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(110, 168, 254, 0.1);
+  border: 1px solid rgba(110, 168, 254, 0.28);
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+@media (max-width: 768px) {
+  .mobile-tip { display: block; }
+  .topbar-inner { padding: 10px 14px; gap: 10px; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand h1 { font-size: 16px; letter-spacing: 0.16em; }
+  .brand-sub { font-size: 10.5px; }
+  .topbar-right { width: 100%; justify-content: space-between; }
+  .nav-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: calc(100% - 135px);
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .nav-pills a { white-space: nowrap; flex-shrink: 0; font-size: 11.5px; padding: 5px 9px; }
+  .glossary-trigger { padding: 5px 10px; font-size: 11.5px; flex-shrink: 0; }
+
+  main { padding: 12px 12px 48px; }
+  section { padding: 15px 14px; margin: 12px 0; border-radius: 12px; }
+  #drop { padding: 18px 12px; }
+  .drop-actions { flex-direction: column; align-items: stretch; }
+  .file-btn, #demoBtn { justify-content: center; width: 100%; padding: 11px 14px; }
+
+  .controls { gap: 8px; }
+  .seg-group { width: 100%; flex-wrap: wrap; justify-content: flex-start; }
+  .seg-group button { flex: 1 1 auto; justify-content: center; min-height: 36px; }
+  input[type="number"] { width: 74px; min-height: 36px; }
+  select { width: 100%; min-height: 38px; }
+  button { min-height: 38px; }
+
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .metric { padding: 11px 12px; }
+  .metric b { font-size: 19px; margin: 4px 0 6px; }
+
+  #wave { height: 185px; touch-action: none; }
+  #timeline { height: 195px; touch-action: pan-y; }
+  #spectrum { height: 215px; touch-action: pan-y; }
+  .canvas-hud {
+    position: static;
+    margin: 6px 8px 0;
+    font-size: 11px;
+    line-height: 1.45;
+    background: rgba(240, 246, 255, 0.96);
+  }
+  .canvas-wrap { padding-bottom: 8px; }
+
+  .gain-readout { font-size: 16px; min-width: 76px; }
+  .gain-slider-row input[type="range"] { min-width: 150px; height: 28px; }
+
+  table { font-size: 12px; }
+  th, td { padding: 6px 6px; }
+  .scroll { max-height: 240px; }
+
+  .modal-dialog { max-height: 92vh; border-radius: 12px; }
+  .modal-header { padding: 14px 16px 12px; }
+  .modal-toolbar { padding: 10px 16px; }
+  .modal-body { padding: 12px 16px 20px; }
+  .term-card { padding: 12px 14px; }
+}
+
+@media (max-width: 420px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
 @media print {
   body { background: #fff; color: #111; }
   .topbar { position: static; background: #fff; border-bottom: 2px solid #222; }
@@ -1128,14 +1296,14 @@ select:focus {
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="9" stroke="#848c99" stroke-width="1.4" stroke-dasharray="38 18" stroke-linecap="round"/>
-          <circle cx="12" cy="12" r="5.2" stroke="#e07a73" stroke-width="1.6"/>
-          <circle cx="12" cy="12" r="1.8" fill="#e07a73"/>
+          <circle cx="12" cy="12" r="9" stroke="#6488bd" stroke-width="1.4" stroke-dasharray="38 18" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="5.2" stroke="#1d5fd6" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="1.8" fill="#1d5fd6"/>
         </svg>
       </div>
       <div>
-        <h1>SONIC <span>LAB</span></h1>
-        <div class="brand-sub">Professional Audio Analysis Studio · 專業聲音分析工作站 · LOCAL DSP V2.6 · Sandra Tavali</div>
+        <h1>NEO VX - SONIC <span>LAB</span></h1>
+        <div class="brand-sub">Professional Audio Analysis Studio · 專業聲音分析工作站 · LOCAL DSP V2.12 (NEO VX - SONIC LAB) · Sandra Tavali</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -1216,10 +1384,11 @@ select:focus {
         <canvas id="wave"></canvas>
         <div class="canvas-hud" id="waveHud">提示：可直接在波形上拖曳框選區段，或拖動藍色 / 紅色邊界線微調</div>
       </div>
+      <div class="mobile-tip">📱 手機操作提示：在波形上單指滑動可框選／調整區段；若要上下滑動整頁，請切換為「點擊定位播放」或使用上方「起／迄」數字輸入框。</div>
       <div class="legend-row">
         <div class="legend-items">
-          <span><i class="dot" style="background:#6ea8fe"></i>底噪分析區 (Noise)</span>
-          <span><i class="dot" style="background:#e07a73"></i>人聲分析區 (Signal / Voice)</span>
+          <span><i class="dot" style="background:#60a5fa"></i>底噪分析區 (Noise)</span>
+          <span><i class="dot" style="background:#1d5fd6"></i>人聲分析區 (Signal / Voice)</span>
           <span><i class="dot" style="background:#f5c26b"></i>播放指針 (Playhead)</span>
         </div>
         <span>多聲道以各聲道功率平均；峰值取所有聲道最大值。</span>
@@ -1268,9 +1437,9 @@ select:focus {
       </div>
       <div class="legend-row">
         <div class="legend-items">
-          <span><i class="dot" style="background:#e07a73"></i>Peak (dBFS)</span>
-          <span><i class="dot" style="background:#848c99"></i>RMS (dBFS)</span>
-          <span><i class="dot" style="background:#5ec293"></i>Short-Term Loudness (LUFS)</span>
+          <span><i class="dot" style="background:#1d5fd6"></i>Peak (dBFS)</span>
+          <span><i class="dot" style="background:#0284c7"></i>RMS (dBFS)</span>
+          <span><i class="dot" style="background:#2563eb"></i>Short-Term Loudness (LUFS)</span>
         </div>
         <span>每 1 秒統計切片</span>
       </div>
@@ -1290,9 +1459,9 @@ select:focus {
       </div>
       <div class="legend-row">
         <div class="legend-items">
-          <span><i class="dot" style="background:#e07a73"></i>人聲頻譜密度 (Voice PSD)</span>
-          <span><i class="dot" style="background:#6ea8fe"></i>底噪頻譜密度 (Noise PSD)</span>
-          <span><i class="dot" style="background:#e8b861"></i>底噪局部峰值標記</span>
+          <span><i class="dot" style="background:#1d5fd6"></i>人聲頻譜密度 (Voice PSD)</span>
+          <span><i class="dot" style="background:#60a5fa"></i>底噪頻譜密度 (Noise PSD)</span>
+          <span><i class="dot" style="background:#0ea5e9"></i>底噪局部峰值標記</span>
         </div>
         <span>頻段 RMS 以各頻段功率積分計算</span>
       </div>
@@ -1345,6 +1514,7 @@ select:focus {
             <div class="clip-bar-fill" id="clipBar" style="width:50%;background:var(--green)"></div>
           </div>
         </div>
+        <div class="gain-advice-box" id="gainAdviceBox">增益建議：載入音檔後將依 LUFS、True Peak 與訊噪比自動提供調整建議。</div>
       </div>
 
       <h3>增益與限幅器即時試聽 / A/B 無縫對比</h3>
@@ -1394,7 +1564,7 @@ select:focus {
           </button>
         </div>
         <div class="export-meta" id="exportInfo">輸出檔名預覽：—</div>
-        <div id="exportVerifyBox" hidden style="margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(94,194,147,0.08);border:1px solid rgba(94,194,147,0.28)">
+        <div id="exportVerifyBox" hidden style="margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(37, 99, 235, 0.08);border:1px solid rgba(37, 99, 235, 0.28)">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
             <strong style="font-size:12.5px;color:var(--green)">✓ 已封裝並驗證匯出音檔（可直接在此試聽確認）</strong>
             <span id="exportVerifyStats" style="font-family:var(--mono);font-size:12px;color:var(--text-soft)"></span>
@@ -1410,13 +1580,14 @@ select:focus {
 
     <section id="sec-export">
       <div class="sec-head">
-        <h2><span class="num">08</span> 製作建議、方法學限制與報告匯出</h2>
+        <h2><span class="num">08</span> 整體音檔評估、製作建議、方法學限制與報告匯出</h2>
         <div class="controls">
           <button type="button" class="secondary" id="csv">匯出 CSV</button>
           <button type="button" class="secondary" id="json">匯出 JSON</button>
-          <button type="button" onclick="window.print()">列印 / 儲存 PDF</button><button type="button" class="help-link" data-glossary-cat="format">? 什麼是 Bit Depth / RT60 / EIN</button>
+          <button type="button" id="pdfBtn">列印 / 儲存 PDF</button><button type="button" class="help-link" data-glossary-cat="format">? 什麼是 Bit Depth / RT60 / EIN</button>
         </div>
       </div>
+      <div id="overallAssessment" class="overall-box"></div>
       <div id="advice" class="advice-grid"></div>
       <div class="limit-note">
         <strong>聲學量測限制說明：</strong>無法由自然語音單獨測得 THD+N、前級 EIN、麥克風靈敏度、硬體頻率響應、空間殘響時間 RT60、語音清晰度 STI 或確定線材故障。頻譜局部峰值不等於基頻（F0）；最終音色平衡與聽覺舒適度仍需在等響度（Loudness-Matched）條件下進行主觀試聽判斷。
@@ -1448,6 +1619,28 @@ select:focus {
       </div>
     </div>
     <div class="modal-body" id="glossaryList"></div>
+  </div>
+</div>
+
+
+<!-- Printable / PDF Report Sheet Modal -->
+<div class="modal-backdrop" id="pdfModal" hidden role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h2 id="pdfModalTitle"><span class="num">PDF</span> 聲學分析報告摘要單（支援直接列印存 PDF 或複製文字）</h2>
+        <small>若手機或內嵌視窗未彈出系統列印對話框，可直接複製下方報告或點選「嘗試開啟列印視窗」。</small>
+      </div>
+      <div class="controls">
+        <button type="button" class="secondary" id="copyPdfTextBtn">複製報告文字</button>
+        <button type="button" id="triggerPrintBtn">開啟系統列印 / 存 PDF</button>
+        <button type="button" class="modal-close" id="closePdfModalBtn">關閉 (ESC)</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="pdfCopyStatus" role="status" style="font-family:var(--mono);font-size:12px;color:var(--green)"></div>
+      <pre class="print-sheet-pre" id="pdfSheetContent"></pre>
+    </div>
   </div>
 </div>
 
@@ -1718,13 +1911,14 @@ function drawWave(playheadSec = null) {
   if (!waveCache) return;
   const c = $('wave');
   const dpr = devicePixelRatio || 1;
-  const w = c.width = Math.max(500, c.clientWidth * dpr);
-  const h = c.height = 220 * dpr;
+  const cssH = c.clientHeight || 220;
+  const w = c.width = Math.max(280, Math.round(c.clientWidth * dpr));
+  const h = c.height = Math.round(cssH * dpr);
   const ctx = c.getContext('2d');
   const L = 52 * dpr, R = w - 16 * dpr, T = 18 * dpr, D = h - 28 * dpr;
   const midY = (T + D) / 2, halfH = (D - T) / 2;
 
-  ctx.fillStyle = '#0f1218';
+  ctx.fillStyle = '#f8fbff';
   ctx.fillRect(0, 0, w, h);
 
   // Amplitude reference grid
@@ -1738,11 +1932,11 @@ function drawWave(playheadSec = null) {
   for (const m of ampMarks) {
     const ys = m.val === 0 ? [midY] : [midY - m.val * halfH, midY + m.val * halfH];
     ys.forEach((y, idx) => {
-      ctx.strokeStyle = m.val === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = m.val === 0 ? 'rgba(15, 45, 92, 0.22)' : 'rgba(15, 45, 92, 0.08)';
       ctx.lineWidth = 1 * dpr;
       ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
       if (idx === 0) {
-        ctx.fillStyle = '#7e8694';
+        ctx.fillStyle = '#4f6d96';
         ctx.fillText(m.label, 8 * dpr, y + 4 * dpr);
       }
     });
@@ -1752,15 +1946,15 @@ function drawWave(playheadSec = null) {
   const ticks = 6;
   for (let i = 0; i <= ticks; i++) {
     const x = L + (R - L) * i / ticks;
-    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+    ctx.strokeStyle = 'rgba(15, 45, 92, 0.07)';
     ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, D); ctx.stroke();
-    ctx.fillStyle = '#7e8694';
+    ctx.fillStyle = '#4f6d96';
     ctx.fillText((dur * i / ticks).toFixed(1) + 's', x - 12 * dpr, D + 17 * dpr);
   }
 
   // Waveform Peak & RMS envelope
   const { n, peakHi, peakLo, rmsEnv } = waveCache;
-  ctx.fillStyle = 'rgba(224, 122, 115, 0.28)';
+  ctx.fillStyle = 'rgba(37, 99, 235, 0.22)';
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const x = L + (R - L) * i / (n - 1);
@@ -1775,7 +1969,7 @@ function drawWave(playheadSec = null) {
   ctx.closePath();
   ctx.fill();
 
-  ctx.fillStyle = 'rgba(224, 122, 115, 0.72)';
+  ctx.fillStyle = 'rgba(29, 95, 214, 0.72)';
   ctx.beginPath();
   for (let i = 0; i < n; i++) {
     const x = L + (R - L) * i / (n - 1);
@@ -1809,7 +2003,7 @@ function drawWave(playheadSec = null) {
     if (x1 - x0 > 24 * dpr) {
       ctx.fillStyle = stroke;
       ctx.fillRect(x0, T, Math.min(labelW, x1 - x0), 16 * dpr);
-      ctx.fillStyle = '#0d0f13';
+      ctx.fillStyle = '#ffffff';
       ctx.font = `bold ${10 * dpr}px ${getComputedStyle(document.body).fontFamily}`;
       ctx.fillText(tag, x0 + 5 * dpr, T + 11.5 * dpr);
     }
@@ -1835,22 +2029,23 @@ function drawTimeline(hoverIdx = -1) {
   if (!timeCache) return;
   const c = $('timeline');
   const dpr = devicePixelRatio || 1;
-  const w = c.width = Math.max(500, c.clientWidth * dpr);
-  const h = c.height = 235 * dpr;
+  const cssH = c.clientHeight || 235;
+  const w = c.width = Math.max(280, Math.round(c.clientWidth * dpr));
+  const h = c.height = Math.round(cssH * dpr);
   const ctx = c.getContext('2d');
   const L = 52 * dpr, R = w - 16 * dpr, T = 16 * dpr, D = h - 28 * dpr;
   const min = -90, max = 0;
 
-  ctx.fillStyle = '#0f1218';
+  ctx.fillStyle = '#f8fbff';
   ctx.fillRect(0, 0, w, h);
   ctx.font = `${11 * dpr}px ${getComputedStyle(document.body).fontFamily}`;
 
   for (let dbVal = 0; dbVal >= min; dbVal -= 15) {
     const y = D - (D - T) * (dbVal - min) / (max - min);
-    ctx.strokeStyle = dbVal === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.06)';
+    ctx.strokeStyle = dbVal === 0 ? 'rgba(15, 45, 92, 0.22)' : 'rgba(15, 45, 92, 0.08)';
     ctx.lineWidth = 1 * dpr;
     ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
-    ctx.fillStyle = '#7e8694';
+    ctx.fillStyle = '#4f6d96';
     ctx.fillText(dbVal + ' dB', 6 * dpr, y + 4 * dpr);
   }
 
@@ -1858,7 +2053,7 @@ function drawTimeline(hoverIdx = -1) {
   const ticks = Math.min(6, Math.max(2, len));
   for (let i = 0; i <= ticks; i++) {
     const x = L + (R - L) * i / ticks;
-    ctx.fillStyle = '#7e8694';
+    ctx.fillStyle = '#4f6d96';
     ctx.fillText((dur * i / ticks).toFixed(1) + 's', x - 12 * dpr, D + 17 * dpr);
   }
 
@@ -1875,13 +2070,13 @@ function drawTimeline(hoverIdx = -1) {
     ctx.stroke();
   };
 
-  if ($('tlRms').checked) drawSeries(timeCache.map(r => r.rms), '#848c99', 1.6);
-  if ($('tlLufs').checked) drawSeries(timeCache.map(r => r.lufs), '#5ec293', 2.0);
-  if ($('tlPeak').checked) drawSeries(timeCache.map(r => r.peak), '#e07a73', 1.8);
+  if ($('tlRms').checked) drawSeries(timeCache.map(r => r.rms), '#0284c7', 1.6);
+  if ($('tlLufs').checked) drawSeries(timeCache.map(r => r.lufs), '#1e3a8a', 2.0);
+  if ($('tlPeak').checked) drawSeries(timeCache.map(r => r.peak), '#1d5fd6', 1.8);
 
   if (hoverIdx >= 0 && hoverIdx < len) {
     const x = L + (R - L) * hoverIdx / Math.max(1, len - 1);
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.strokeStyle = 'rgba(29, 95, 214, 0.45)';
     ctx.setLineDash([4 * dpr, 4 * dpr]);
     ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, D); ctx.stroke();
     ctx.setLineDash([]);
@@ -1893,8 +2088,9 @@ function drawSpectrum(hoverFreq = null) {
   if (!specCache) return;
   const c = $('spectrum');
   const dpr = devicePixelRatio || 1;
-  const w = c.width = Math.max(500, c.clientWidth * dpr);
-  const h = c.height = 265 * dpr;
+  const cssH = c.clientHeight || 265;
+  const w = c.width = Math.max(280, Math.round(c.clientWidth * dpr));
+  const h = c.height = Math.round(cssH * dpr);
   const ctx = c.getContext('2d');
   const L = 56 * dpr, R = w - 18 * dpr, T = 18 * dpr, D = h - 30 * dpr;
   const minDb = -150, maxDb = -15;
@@ -1903,17 +2099,17 @@ function drawSpectrum(hoverFreq = null) {
   const fToX = f => L + (R - L) * (Math.log10(clamp(f, fMin, fMax)) - logMin) / (logMax - logMin);
   const dbToY = v => D - (D - T) * (clamp(Number.isFinite(v) ? v : minDb, minDb, maxDb) - minDb) / (maxDb - minDb);
 
-  ctx.fillStyle = '#0f1218';
+  ctx.fillStyle = '#f8fbff';
   ctx.fillRect(0, 0, w, h);
   ctx.font = `${11 * dpr}px ${getComputedStyle(document.body).fontFamily}`;
 
   // Horizontal dB grid
   for (let d = -20; d >= minDb; d -= 20) {
     const y = dbToY(d);
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.strokeStyle = 'rgba(15, 45, 92, 0.08)';
     ctx.lineWidth = 1 * dpr;
     ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke();
-    ctx.fillStyle = '#7e8694';
+    ctx.fillStyle = '#4f6d96';
     ctx.fillText(d + ' dB', 6 * dpr, y + 4 * dpr);
   }
 
@@ -1922,10 +2118,10 @@ function drawSpectrum(hoverFreq = null) {
   const labelSet = new Set([20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000]);
   for (const f of fTicks) {
     const x = fToX(f);
-    ctx.strokeStyle = labelSet.has(f) ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.04)';
+    ctx.strokeStyle = labelSet.has(f) ? 'rgba(15, 45, 92, 0.12)' : 'rgba(15, 45, 92, 0.06)';
     ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, D); ctx.stroke();
     if (labelSet.has(f)) {
-      ctx.fillStyle = '#7e8694';
+      ctx.fillStyle = '#4f6d96';
       const lbl = f >= 1000 ? (f / 1000) + 'k' : String(f);
       ctx.fillText(lbl, x - 10 * dpr, D + 18 * dpr);
     }
@@ -1951,20 +2147,20 @@ function drawSpectrum(hoverFreq = null) {
     ctx.fill();
   };
 
-  plotCurve(noiseDb, '#6ea8fe', 'rgba(110, 168, 254, 0.14)');
-  plotCurve(voiceDb, '#e07a73', 'rgba(224, 122, 115, 0.18)');
+  plotCurve(noiseDb, '#60a5fa', 'rgba(96, 165, 250, 0.18)');
+  plotCurve(voiceDb, '#1d5fd6', 'rgba(29, 95, 214, 0.18)');
 
   // Highlight top noise peaks
   peaks.slice(0, 6).forEach(([pf, pdb]) => {
     if (pf < fMin || pf > fMax) return;
     const x = fToX(pf), y = dbToY(pdb);
-    ctx.fillStyle = '#e8b861';
+    ctx.fillStyle = '#0284c7';
     ctx.beginPath(); ctx.arc(x, y, 3.2 * dpr, 0, Math.PI * 2); ctx.fill();
   });
 
   if (hoverFreq !== null && hoverFreq >= fMin && hoverFreq <= fMax) {
     const x = fToX(hoverFreq);
-    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.strokeStyle = 'rgba(29, 95, 214, 0.45)';
     ctx.lineWidth = 1 * dpr;
     ctx.setLineDash([4 * dpr, 4 * dpr]);
     ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, D); ctx.stroke();
@@ -2226,6 +2422,41 @@ async function analyze() {
   ];
   renderTable('noisepeaks', ['頻率 / 音高', '底噪功率密度'], npRows);
   $('hum').textContent = '註：電源頻率（50/60 Hz 及其倍頻）附近的能量升高不等於確定接地故障；需交叉測試平衡線材、供電迴路與空間環境。';
+
+  // Render Section 08 Overall Condition Assessment + Advice Cards
+  let score = 0;
+  if (all.clip === 0) score += 2;
+  if (tp < 0) score += 2; else if (tp < 1) score += 1;
+  if (snr >= 35) score += 3; else if (snr >= 25) score += 2; else if (snr >= 18) score += 1;
+  if (noise.rms <= -60) score += 2; else if (noise.rms <= -50) score += 1;
+  if (voice.rms >= -32 && voice.rms <= -12) score += 1;
+
+  let overallCls = 'overall-box';
+  let overallLabel = '整體狀況：良好 (GOOD)';
+  let overallSummary = `全檔無數位削波（True Peak ${fmt(tp)} dBTP），區段訊噪比達 ${fmt(snr)} dB、底噪 ${fmt(noise.rms)} dBFS，聲學電平與信噪比表現穩健，可直接進行響度對齊與母帶限幅後製。`;
+
+  if (all.clip > 0 || snr < 20 || noise.rms > -46) {
+    overallCls = 'overall-box bad';
+    overallLabel = '整體狀況：不佳、需優先處理 (NEEDS ATTENTION)';
+    const issues = [];
+    if (all.clip > 0) issues.push(`偵測到 ${all.clip} 個數位削波樣本`);
+    if (snr < 25) issues.push(`訊噪比僅 ${fmt(snr)} dB（建議 ≥ 25–35 dB）`);
+    if (noise.rms > -50) issues.push(`環境底噪偏高（${fmt(noise.rms)} dBFS）`);
+    overallSummary = `目前偵測到：${issues.join('、')}。建議先檢視錄音環境、麥克風距離或增益設定，再決定是否使用降噪或重錄。`;
+  } else if (snr < 32 || noise.rms > -58 || tp >= -0.5) {
+    overallCls = 'overall-box warn';
+    overallLabel = '整體狀況：尚可、建議微調後製 (FAIR)';
+    overallSummary = `無明顯數位削波，但目前訊噪比為 ${fmt(snr)} dB、底噪 ${fmt(noise.rms)} dBFS、True Peak ${fmt(tp)} dBTP。建議先做 70–80 Hz 低切與適度壓縮，並控制目標響度避免放大底噪。`;
+  }
+
+  $('overallAssessment').className = overallCls;
+  $('overallAssessment').innerHTML = `
+    <div class="overall-top">
+      <strong style="font-size:14.5px;color:var(--text)">整體音檔健康度評估</strong>
+      <span class="overall-badge">${esc(overallLabel)} · 綜合評分 ${score}/10</span>
+    </div>
+    <p style="margin:0;font-size:13.5px;color:var(--text-soft)">${esc(overallSummary)}</p>
+  `;
 
   // Render Section 08 Advice Cards
   const snrAdvice = snr < 25
@@ -2563,6 +2794,27 @@ function simulate() {
     ? `${fmt(simTp)} dBTP（−1.0 dBTP 安全限幅器運作中，最大衰減 ${fmt(st.maxGrDb, 1)} dB）`
     : `${fmt(simTp)} dBTP（${over ? '已達 0 dBFS 滿刻度，建議開啟 −1.0 dBTP 限幅器' : warn ? '高於 −1.0 dBTP 串流建議上限' : '安全餘裕範圍內'}）`;
 
+  const to16 = Number.isFinite(result.loudness.I) ? (-16 - result.loudness.I) : 0;
+  const to19 = Number.isFinite(result.loudness.I) ? (-19 - result.loudness.I) : 0;
+  const maxSafeGain = Number.isFinite(result.truePeak) ? (-1.0 - result.truePeak) : 0;
+  let adviceText = '';
+  if (limOn) {
+    if (g > maxSafeGain + 1.5) {
+      adviceText = `目前增益 ${(g>=0?'+':'')}${g.toFixed(1)} dB 已超過不限幅安全點（約 ${(maxSafeGain>=0?'+':'')}${maxSafeGain.toFixed(1)} dB），−1.0 dBTP 限幅器正主動壓制超額峰值（最大衰減 ${fmt(st.maxGrDb, 1)} dB）。若需更高平均響度，建議先搭配壓縮器降低波峰因數，避免單靠限幅硬壓。`;
+    } else {
+      adviceText = `目前增益 ${(g>=0?'+':'')}${g.toFixed(1)} dB，限幅器處於待命／輕微保護狀態（最大衰減 ${fmt(st.maxGrDb, 1)} dB）。參考建議：立體聲課程 −16 LUFS 約需 ${(to16>=0?'+':'')}${to16.toFixed(1)} dB；單聲道 Podcast −19 LUFS 約需 ${(to19>=0?'+':'')}${to19.toFixed(1)} dB。`;
+    }
+  } else {
+    if (simTp >= 0) {
+      adviceText = `限幅器已關閉且目前增益 ${(g>=0?'+':'')}${g.toFixed(1)} dB 會使 True Peak 達 ${fmt(simTp)} dBTP（超載削波）。建議立即勾選「啟用 −1.0 dBTP 安全限幅器」，或將增益降至 ${(maxSafeGain>=0?'+':'')}${maxSafeGain.toFixed(1)} dB 以內。`;
+    } else if (simTp > -1.0) {
+      adviceText = `目前增益 ${(g>=0?'+':'')}${g.toFixed(1)} dB 使 True Peak 落在 ${fmt(simTp)} dBTP（介於 −1.0 至 0 dBTP），建議開啟 −1.0 dBTP 限幅器以預留串流轉檔餘裕。`;
+    } else {
+      adviceText = `目前增益 ${(g>=0?'+':'')}${g.toFixed(1)} dB 安全（True Peak ${fmt(simTp)} dBTP）。參考建議：立體聲課程 −16 LUFS 約需 ${(to16>=0?'+':'')}${to16.toFixed(1)} dB；單聲道 Podcast −19 LUFS 約需 ${(to19>=0?'+':'')}${to19.toFixed(1)} dB。`;
+    }
+  }
+  $('gainAdviceBox').innerHTML = `<strong>增益調整建議：</strong>${esc(adviceText)}`;
+
   updateExportInfo();
 }
 
@@ -2893,6 +3145,81 @@ function setupCanvasInteractions() {
     drawTimeline(idx);
   });
   timeCanvas.addEventListener('mouseleave', () => drawTimeline(-1));
+
+  // Touch support for mobile devices
+  const getTouchSec = touch => {
+    const rect = waveCanvas.getBoundingClientRect();
+    const L = 52, R = rect.width - 16;
+    const ratio = clamp((touch.clientX - rect.left - L) / Math.max(1, R - L), 0, 1);
+    return +(ratio * dur).toFixed(2);
+  };
+
+  waveCanvas.addEventListener('touchstart', e => {
+    if (!dur || !e.touches.length) return;
+    const t = getTouchSec(e.touches[0]);
+    const tol = Math.max(0.14, dur * 0.025);
+    const edges = [
+      { id: 'ns', val: +$('ns').value },
+      { id: 'ne', val: +$('ne').value },
+      { id: 'vs', val: +$('vs').value },
+      { id: 've', val: +$('ve').value }
+    ];
+    const near = edges.find(ed => Math.abs(ed.val - t) <= tol);
+    if (near) {
+      e.preventDefault();
+      dragState = { type: 'edge', inputId: near.id };
+    } else if (dragMode === 'seek') {
+      $('audio').currentTime = t;
+      drawWave(t);
+    } else {
+      e.preventDefault();
+      dragState = { type: 'range', target: dragMode, startT: t };
+    }
+  }, { passive: false });
+
+  waveCanvas.addEventListener('touchmove', e => {
+    if (!dur || !dragState || !e.touches.length) return;
+    e.preventDefault();
+    const t = getTouchSec(e.touches[0]);
+    if (dragState.type === 'edge') {
+      $(dragState.inputId).value = t;
+    } else if (dragState.type === 'range') {
+      const a = Math.min(dragState.startT, t);
+      const b = Math.max(dragState.startT, t);
+      if (dragState.target === 'noise') { $('ns').value = a; $('ne').value = b; }
+      else { $('vs').value = a; $('ve').value = b; }
+    }
+    drawWave();
+    $('waveHud').textContent = `游標時間：${t.toFixed(2)} s ｜ 底噪：${$('ns').value}–${$('ne').value} s ｜ 人聲：${$('vs').value}–${$('ve').value} s`;
+  }, { passive: false });
+
+  const finishTouch = () => {
+    if (dragState) {
+      dragState = null;
+      run();
+    }
+  };
+  waveCanvas.addEventListener('touchend', finishTouch);
+  waveCanvas.addEventListener('touchcancel', finishTouch);
+
+  specCanvas.addEventListener('touchmove', e => {
+    if (!specCache || !sr || !e.touches.length) return;
+    const rect = specCanvas.getBoundingClientRect();
+    const L = 56, R = rect.width - 18;
+    const ratio = clamp((e.clientX - rect.left - L) / Math.max(1, R - L), 0, 1);
+    const fMin = 20, fMax = Math.min(20000, sr / 2);
+    const freq = fMin * (fMax / fMin) ** ratio;
+    let bestIdx = 0, bestDiff = Infinity;
+    specCache.freqs.forEach((gf, i) => {
+      const d = Math.abs(gf - freq);
+      if (d < bestDiff) { bestDiff = d; bestIdx = i; }
+    });
+    const vDb = specCache.voiceDb[bestIdx];
+    const nDb = specCache.noiseDb[bestIdx];
+    const delta = vDb - nDb;
+    $('specHud').textContent = `${freq < 1000 ? freq.toFixed(1) + ' Hz' : (freq / 1000).toFixed(2) + ' kHz'} [${freqToNote(freq)}] ｜ 人聲：${fmt(vDb, 1)} dB ｜ 底噪：${fmt(nDb, 1)} dB ｜ 差值：${Number.isFinite(delta) ? (delta >= 0 ? '+' : '') + delta.toFixed(1) + ' dB' : '—'}`;
+    drawSpectrum(freq);
+  }, { passive: true });
 }
 
 /* Event Bindings */
@@ -3220,6 +3547,97 @@ window.addEventListener('resize', () => {
 });
 
 setupCanvasInteractions();
+
+/* Instant PDF / Print Sheet Generator (Works on Desktop, Mobile & Iframe) */
+function buildReportText() {
+  if (!result) return '';
+  const r = result;
+  const g = +$('gain').value;
+  const st = getProcessedState();
+  const lines = [
+    '============================================================',
+    'SONIC LAB · 專業聲音分析與後製評估報告',
+    '============================================================',
+    `檔案名稱：${r.file}`,
+    `音訊規格：${r.sampleRate} Hz | ${r.sourceBits} | ${r.channels} ch | 長度 ${r.duration.toFixed(3)} s`,
+    `分析區段：底噪 ${r.segments.ns}–${r.segments.ne} s | 人聲 ${r.segments.vs}–${r.segments.ve} s`,
+    '------------------------------------------------------------',
+    '【核心電平與響度指標】',
+    `Sample Peak      : ${fmt(r.all.peak)} dBFS`,
+    `True Peak (4x)   : ${fmt(r.truePeak)} dBTP`,
+    `人聲區段 RMS     : ${fmt(r.voice.rms)} dBFS`,
+    `底噪區段 RMS     : ${fmt(r.noise.rms)} dBFS`,
+    `區段訊噪比 SNR   : ${fmt(r.snr)} dB`,
+    `Integrated 響度  : ${fmt(r.loudness.I, 1)} LUFS`,
+    `LRA 響度範圍     : ${fmt(r.loudness.LRA, 1)} LU`,
+    `削波候選樣本     : ${r.all.clip} (${fmt(100 * r.all.clip / r.all.n, 6)} %)`,
+    `峰值餘裕 Headroom: ${fmt(-r.all.peak)} dB`,
+    '------------------------------------------------------------',
+    '【07 增益與限幅設定】',
+    `數位增益         : ${(g >= 0 ? '+' : '')}${g.toFixed(1)} dB`,
+    `−1.0 dBTP 限幅器 : ${$('useLimiter').checked ? '已啟用 (最大衰減 GR ' + fmt(st ? st.maxGrDb : 0, 1) + ' dB)' : '已關閉'}`,
+    `處理後 True Peak : ${fmt(st ? st.truePeak : r.truePeak)} dBTP`,
+    '------------------------------------------------------------',
+    '【08 整體評估】',
+    $('overallAssessment').innerText.trim(),
+    '============================================================'
+  ];
+  return lines.join('\n');
+}
+
+function openPdfModal() {
+  if (!result) {
+    $('status').textContent = '請先匯入或載入音檔後再產生 PDF 報告';
+    return;
+  }
+  $('pdfSheetContent').textContent = buildReportText();
+  $('pdfCopyStatus').textContent = '';
+  $('pdfModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+
+  // Trigger print immediately in a non-blocking way when supported
+  setTimeout(() => {
+    try { window.print(); } catch (_) {}
+  }, 60);
+}
+
+function closePdfModal() {
+  $('pdfModal').hidden = true;
+  if ($('glossaryModal').hidden) document.body.style.overflow = '';
+}
+
+$('pdfBtn').onclick = openPdfModal;
+$('closePdfModalBtn').onclick = closePdfModal;
+$('triggerPrintBtn').onclick = () => {
+  try { window.print(); } catch (e) {
+    $('pdfCopyStatus').textContent = '此裝置或內嵌視窗不支援直接呼叫列印，請使用右側「複製報告文字」或瀏覽器分享／列印功能。';
+  }
+};
+$('copyPdfTextBtn').onclick = async () => {
+  const txt = $('pdfSheetContent').textContent;
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('pdfCopyStatus').textContent = '✓ 已複製報告內容至剪貼簿';
+  } catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    $('pdfCopyStatus').textContent = '✓ 已複製報告內容至剪貼簿';
+  }
+};
+$('pdfModal').addEventListener('click', e => {
+  if (e.target === $('pdfModal')) closePdfModal();
+});
+
+const prevKeyHandler = window.onkeydown;
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('pdfModal').hidden) {
+    closePdfModal();
+  }
+});
 
 /* Comprehensive Audio & DSP Glossary Data & UI */
 const GLOSSARY_ITEMS = [
