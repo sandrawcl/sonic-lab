@@ -855,6 +855,54 @@ select:focus {
 
 
 
+
+.webview-banner {
+  display: none;
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: #e8f1fc;
+  border: 1px solid rgba(29, 95, 214, 0.35);
+  color: #0f2342;
+  font-size: 13px;
+}
+
+.webview-banner.show {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.webview-banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: #1d5fd6;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 12.5px;
+}
+
+.fallback-dl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #1d5fd6;
+  color: #1d5fd6;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
 /* V2.8 Gain Advice, Overall Assessment & Print/PDF Modal */
 .gain-advice-box {
   margin-top: 12px;
@@ -1306,7 +1354,7 @@ select:focus {
       </div>
       <div>
         <h1>NEO VX - SONIC <span>LAB</span></h1>
-        <div class="brand-sub">Professional Audio Analysis Studio · 專業聲音分析工作站 · LOCAL DSP V2.13 (A/B Button Contrast Fixed) · Sandra Tavali</div>
+        <div class="brand-sub">Professional Audio Analysis Studio · 專業聲音分析工作站 · LOCAL DSP V2.14 (Mobile WebView + PDF + Audio Export Fixed) · Sandra Tavali</div>
       </div>
     </div>
     <div class="topbar-right">
@@ -1329,6 +1377,13 @@ select:focus {
 </header>
 
 <main>
+  <div class="webview-banner" id="webviewBanner">
+    <div>
+      <strong>📱 偵測到目前處於 App 內建瀏覽器（如 Facebook／LINE）或內嵌視窗：</strong>
+      部分 App 內建瀏覽器會封鎖「下載檔案」與「系統列印存 PDF」。建議改用 Safari / Chrome 開啟，或使用下方「直接開啟／分享」功能。
+    </div>
+    <a id="openExternalBtn" href="https://sandrawcl.github.io/sonic-lab/" target="_blank" rel="noopener noreferrer">以外部瀏覽器開啟 ↗</a>
+  </div>
   <section id="sec-import">
     <div id="drop">
       <div class="sec-head" style="justify-content:center;border:0;margin-bottom:4px;padding-bottom:0">
@@ -1573,6 +1628,10 @@ select:focus {
             <span id="exportVerifyStats" style="font-family:var(--mono);font-size:12px;color:var(--text-soft)"></span>
           </div>
           <audio id="exportVerifyAudio" controls style="margin-top:4px;height:34px"></audio>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center">
+            <a id="exportDirectLink" class="fallback-dl-link" href="#" download="">⬇ 若未自動下載，點此開啟／儲存音檔</a>
+            <button type="button" class="secondary" id="shareWavBtn" style="margin-top:8px">分享 / 儲存至檔案 (Share)</button>
+          </div>
         </div>
       </div>
 
@@ -1636,6 +1695,7 @@ select:focus {
       </div>
       <div class="controls">
         <button type="button" class="secondary" id="copyPdfTextBtn">複製報告文字</button>
+        <button type="button" class="secondary" id="downloadReportTxtBtn">下載報告 (.txt)</button>
         <button type="button" id="triggerPrintBtn">開啟系統列印 / 存 PDF</button>
         <button type="button" class="modal-close" id="closePdfModalBtn">關閉 (ESC)</button>
       </div>
@@ -3398,12 +3458,14 @@ $('exportWavBtn').onclick = () => {
     if (exportVerifyUrl) URL.revokeObjectURL(exportVerifyUrl);
     exportVerifyUrl = URL.createObjectURL(blob);
 
-    // Populate inline verification player so user can test exported WAV immediately
+    // Populate inline verification player & direct fallback link
     $('exportVerifyAudio').src = exportVerifyUrl;
+    $('exportDirectLink').href = exportVerifyUrl;
+    $('exportDirectLink').download = fname;
     $('exportVerifyStats').textContent = `實測 Peak: ${fmt(expPeakDb)} dBFS ｜ 實測 RMS: ${fmt(expRmsDb)} dBFS ｜ ${(blob.size / 1024).toFixed(1)} KB`;
     $('exportVerifyBox').hidden = false;
 
-    // Trigger browser file download
+    // Trigger browser file download safely
     const a = document.createElement('a');
     a.style.display = 'none';
     a.href = exportVerifyUrl;
@@ -3428,7 +3490,7 @@ function download(data, ext, type) {
   const a = document.createElement('a');
   a.style.display = 'none';
   a.href = u;
-  a.download = name.replace(/\.[^.]+$/, '') + '_SonicLab_analysis.' + ext;
+  a.download = (name || 'SonicLab_report').replace(/\.[^.]+$/, '') + '_SonicLab_analysis.' + ext;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -3587,6 +3649,57 @@ function buildReportText() {
   ];
   return lines.join('\n');
 }
+
+let lastExportBlob = null, lastExportFname = 'SonicLab_processed.wav';
+
+$('exportWavBtn').addEventListener('click', () => {
+  if (!B || !result) return;
+  const st = getProcessedState();
+  const bitDepth = +$('exportBitDepth').value;
+  const isVoice = $('exportRange').value === 'voice';
+  const i0 = isVoice ? clamp(Math.round(+$('vs').value * sr), 0, B.length) : 0;
+  const i1 = isVoice ? clamp(Math.round(+$('ve').value * sr), i0 + 1, B.length) : B.length;
+  lastExportBlob = channelsToWavBlob(st.channels, sr, bitDepth, i0, i1);
+  lastExportFname = buildExportFilename();
+});
+
+$('shareWavBtn').onclick = async () => {
+  if (!lastExportBlob) {
+    $('status').textContent = '請先點擊「匯出處理後 WAV 音檔」產生音檔';
+    return;
+  }
+  try {
+    const fileObj = new File([lastExportBlob], lastExportFname, { type: 'audio/wav' });
+    if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+      await navigator.share({ title: lastExportFname, files: [fileObj] });
+      $('pdfCopyStatus').textContent = '✓ 已開啟系統分享選單';
+    } else {
+      window.open(exportVerifyUrl, '_blank');
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') {
+      $('status').textContent = '分享提示：若無法分享檔案，請長按「下載／開啟音檔」連結儲存。';
+    }
+  }
+};
+
+$('downloadReportTxtBtn').onclick = () => {
+  const txt = buildReportText();
+  if (!txt) return;
+  const base = (name || 'SonicLab').replace(/\.[^.]+$/, '');
+  download('\ufeff' + txt, 'txt', 'text/plain;charset=utf-8');
+  $('pdfCopyStatus').textContent = `✓ 已觸發下載 ${base}_SonicLab_analysis.txt`;
+};
+
+// Detect in-app browsers (Facebook, Instagram, LINE, WeChat) or iframe sandbox
+(function detectInAppBrowser() {
+  const ua = navigator.userAgent || '';
+  const isInApp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger/i.test(ua);
+  const isFramed = window.self !== window.top;
+  if (isInApp || isFramed) {
+    $('webviewBanner').classList.add('show');
+  }
+})();
 
 function openPdfModal() {
   if (!result) {
